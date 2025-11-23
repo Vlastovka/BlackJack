@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackjack</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -ms-user-select: none;
+            -moz-user-select: none;
+            -webkit-user-select: none;
+        }
+        #Card1,#Card2,#DealerCard1,#DealerCard2 {
+            box-shadow: 5px 5px 5px black;
+            transition: 200ms;
+        }
+        #Card1 {
+            position: absolute;
+            width: 12.5rem;
+            height: 15rem;
+            background-color: blue;
+            bottom: 4rem;
+            left: 25rem; 
+            rotate: -15deg;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 10rem;
+            font-weight: bold;
+            border: 3px solid black;
+        }
+        #Card2 {
+            position: absolute;
+            width: 12.5rem;
+            height: 15rem;
+            background-color: red;   
+            bottom: 4rem;
+            left: 37rem;
+            rotate: 15deg;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 10rem;
+            font-weight: bold;
+            border: 3px solid black;
+        }
+        #DealerCard1 {
+            position: absolute;
+            width: 12.5rem;
+            height: 15rem;
+            background-color: blue;
+            top: 1rem;
+            left: 25rem; 
+            border-radius: 15px;
+            text-align: center;
+            font-size: 10rem;
+            font-weight: bold;
+            border: 3px solid black;
+        }
+        #DealerCard2 {
+            position: absolute;
+            width: 12.5rem;
+            height: 15rem;
+            background-color: red;   
+            top: 1rem;
+            left: 36rem;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 10rem;
+            font-weight: bold;
+            border: 3px solid black;
+        }
+
+        #NewGame {
+            position: absolute;
+            bottom: 0.3rem;
+            left: 29rem;
+            width: 5rem;
+            height: 2.5rem;
+        }
+        #Hit {
+            position: absolute;
+            bottom: 1rem;
+            left: 35rem;
+            width: 5rem;
+            height: 2.5rem;
+        }
+
+        #Stand {
+            position: absolute;
+            bottom: 0.5rem;
+            left: 41rem;
+            width: 5rem;
+            height: 2.5rem;
+        }
+
+        #Stand,#Hit,#NewGame {
+            cursor: pointer;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: 200ms;
+            box-shadow: 5px 5px 5px black;
+        }
+        #NewGame:hover,#Hit:hover,#Stand:hover {
+            transform: scale(1.1);
+        }
+
+        #YouWon {
+            position: absolute;
+            font-size: 10rem;
+            font-weight: bold;
+            color: black;
+            background-color: rgb(0, 192, 0);
+            border-radius: 15px;
+            border: 3px solid green;
+            left: 17.5rem;
+            top: 0;
+            visibility: hidden;
+        }
+
+        #YouLost {
+            position: absolute;
+            font-size: 10rem;
+            font-weight: bold;
+            color: black;
+            background-color: rgb(255, 0, 0);
+            border-radius: 15px;
+            border: 3px solid rgb(143, 0, 0);
+            left: 19rem;
+            top: 0;
+            visibility: hidden;
+        }
+
+        #Card1:hover {
+            transform: scale(1.1);
+            background-color: rgb(65, 65, 255);
+            cursor: pointer;
+        }
+
+        #Card2:hover {
+            transform: scale(1.1);
+            background-color: rgb(255, 65, 65);
+            cursor: pointer;
+        }
+        #SwapLefts {
+            position: absolute;
+            font-size: 2rem;
+            font-weight: bold;
+            left: 1rem;
+            background-color: gray;
+            border: solid 3px black;
+            border-radius: 10px;
+            width: 11.5rem;
+        }
+        #SwapLeftValue {
+            position: absolute;
+            font-size: 2rem;
+            left: 10.7rem;
+            top: 0.3rem;
+
+        }
+    </style>
+</head>
+<body>
+    <div id="CardContainer">
+        <div id="Card1" onclick="SwapCard1(cards)">0</div>
+        <div id="Card2" onclick="SwapCard2(cards)">0</div>
+    </div>
+    <div id="DealerCardContainer">
+        <div id="DealerCard1">0</div>
+        <div id="DealerCard2">0</div>
+    </div>
+    <div id="ButtonContainer">
+        <button id="NewGame" onclick="NewGame()">New Game</button>
+        <button id="Stand" onclick="StandDealerTurn()">Stand</button>
+    </div>
+    <div>
+        <h5 id="YouWon">You won</h5>
+        <h5 id="YouLost">You lost</h5>
+    </div>
+    <h5 id="SwapLefts">Swaps left:<h5 id="SwapLeftValue">0</h5></h5>
+    <script src="Main.js"></script>
+</body>
+</html>
